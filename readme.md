@@ -11,52 +11,38 @@
 
 ## 🧠 Bias Taxonomy (Script Module)
 
-| Stereotype Type    | Description                                               |
-|--------------------|-----------------------------------------------------------|
-| `occupation_gap`   | Female characters lack professional roles or ambitions     |
-| `agency_gap`       | Passive portrayal or lack of decision-making               |
-| `appearance_focus` | Excessive focus on beauty, clothes, body, or looks         |
-| `relationship_only`| Defined by relationships (wife, daughter, etc.)            |
-| `none`             | Neutral or progressive portrayal                           |
+The system identifies the following 14 gender stereotypes in movie dialogues:
 
----
-
-## 📁 Directory Structure
-BollyAI_2_0/
-│
-├── Code/ # All analysis notebooks
-│ ├── plot/ # Phase 1–4 scripts
-│ ├── poster/ # Poster bias detection
-│ ├── trailer/ # Trailer emotion visualization
-│ └── wiki/ # Wikipedia-based gender data science
-│
-├── Data/ # Input datasets
-│ ├── images-data/ # Movie poster images
-│ ├── scripts-data/ # Raw film scripts
-│ ├── trailer-data/ # Gender-emotion over time from trailers
-│ └── wikipedia-data/ # Gendered verbs, adjectives, centrality, songs
-│
-├── output/ # All outputs and generated files
-│ ├── *.csv # Labeled data and comparisons
-│ ├── *.png # Plots and visualizations
-│ ├── *.pdf # Final PDF reports
-│
-└── readme.md # Project documentation
-
+| Stereotype Type          | Description                                                                 |
+|--------------------------|-----------------------------------------------------------------------------|
+| `occupation_gap`         | Character lacks a job, career, or professional identity.                    |
+| `agency_gap`             | Character is passive, submissive, or lacks decision-making.                 |
+| `appearance_focus`       | Emphasis on beauty, clothes, or body (non-sexual).                          |
+| `relationship_only`      | Exists only as wife, daughter, sister, etc.                                 |
+| `screen_time_disparity`  | Dialogue indicates minimal screen presence for women.                       |
+| `dialogue_initiation_gap`| Character only responds, doesn't initiate conversations.                    |
+| `emotional_typecast`     | Shown only as emotional, irrational, or tearful.                            |
+| `domesticity_emphasis`   | Focus on homemaking roles like cooking or cleaning.                         |
+| `objectification`        | Sexualized portrayal of body through camera or narrative.                   |
+| `victim_only`            | Exists only to be harmed or rescued, lacking agency.                        |
+| `intelligence_undermined`| Character is portrayed as dumb, ditzy, or confused.                         |
+| `support_role_only`      | Exists only to support a male lead without her own arc.                     |
+| `villainization`         | Character unfairly framed as evil or manipulative.                          |
+| `none`                   | Empowering, neutral, or progressive portrayal.                              |
 
 ---
 
 ## 🧪 Phase & Module Breakdown
 
-| Module | Phase Name                        | Focus Area                             | File(s)                                  |
-|--------|----------------------------------|-----------------------------------------|-------------------------------------------|
-| 1️⃣     | Script Bias Classifier           | Stereotype detection in scripts         | `bolly_data_clean.ipynb`, `bollyLLM.ipynb` |
-| 2️⃣     | Bias Quantification              | Per-movie and per-type bias scores      | `phase3.ipynb`                            |
-| 3️⃣     | Bias Mitigation & Rewriting     | Rewrite biased lines with Mistral       | `Phase4A.ipynb`                           |
-| 4️⃣     | Feedback Report Generator        | CSV + PDF report with rewrites          | `Phase4B.ipynb`                           |
-| 5️⃣     | Poster Bias Detection (Image)    | Visual bias using BLIP2 (Vision-Language) | `poster_Bias.ipynb`                   |
-| 6️⃣     | Trailer Emotion Trends (Video)   | Gender vs Emotion over time             | `trailer_data_Vis.ipynb`                  |
-| 7️⃣     | Wikipedia Data Science           | Verbs, adjectives, centrality, songs    | `wiki_data_sci.ipynb`                     |
+| Module | Phase Name                        | Focus Area                                 | File(s)                                  |
+|--------|----------------------------------|---------------------------------------------|-------------------------------------------|
+| 1️⃣     | Script Bias Classifier           | Stereotype detection in scripts             | `bolly_data_clean.ipynb`, `bollyLLM.ipynb` |
+| 2️⃣     | Bias Quantification              | Per-movie and per-type bias scores          | `phase3.ipynb`                            |
+| 3️⃣     | Bias Mitigation & Rewriting     | Rewrite biased lines with Mistral           | `Phase4A.ipynb`                           |
+| 4️⃣     | Feedback Report Generator        | CSV + PDF report with rewrites              | `Phase4B.ipynb`                           |
+| 5️⃣     | Poster Bias Detection (Image)    | Visual bias using LLaVA-1.5–7B (VLM)        | `poster_Bias.ipynb`                       |
+| 6️⃣     | Trailer Emotion Trends (Video)   | Gender vs Emotion over time (frame-level)   | `wiki_data_sci.ipynb`                     |
+| 7️⃣     | Wikipedia Data Science           | Verbs, adjectives, centrality, songs        | `wiki_data_sci.ipynb`                     |
 
 ---
 
